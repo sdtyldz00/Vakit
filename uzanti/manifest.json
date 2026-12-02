@@ -1,24 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Vakit - Namaz Vakitleri",
-  "version": "1.0.0",
-  "description": "Diyanet yöntemiyle namaz vakitleri, ezan, Hicri takvim, dualar, Esmâ-ül Hüsnâ, zikir ve Kur'an.",
-  "icons": {
-    "16": "icons/icon-192.png",
-    "48": "icons/icon-192.png",
-    "128": "icons/icon-192.png"
-  },
+  "version": "2.0.0",
+  "description": "Diyanet yöntemiyle namaz vakitleri. Simgede sonraki vakte kalan süre, vakit girince bildirim ve ezan, Hicri takvim, dualar, zikir ve Kur'an.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": {
     "default_title": "Vakit",
-    "default_icon": {
-      "16": "icons/icon-192.png",
-      "32": "icons/icon-192.png"
-    }
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
   },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "permissions": ["notifications"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "notifications", "offscreen", "geolocation"],
   "host_permissions": [
     "https://api.aladhan.com/*",
     "https://api.alquran.cloud/*",

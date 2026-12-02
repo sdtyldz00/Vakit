@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://cdn.islamic.network; connect-src 'self' https://api.aladhan.com https://api.alquran.cloud; base-uri 'none'; form-action 'none'">
+  <title>Vakit</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="ezanCubugu" class="ezan-cubugu" hidden>
+    <span>Ezan okunuyor</span>
+    <button id="ezanBtn" type="button">Sustur</button>
+  </div>
+
+  <nav class="sekmeler" id="sekmeler">
+    <button class="sekme-btn aktif" data-sekme="vakit">Vakit</button>
+    <button class="sekme-btn" data-sekme="kible">Kıble</button>
+    <button class="sekme-btn" data-sekme="takvim">Takvim</button>
+    <button class="sekme-btn" data-sekme="dua">Dua</button>
+    <button class="sekme-btn" data-sekme="zikir">Zikir</button>
+    <button class="sekme-btn" data-sekme="kuran">Kur'an</button>
+    <button class="sekme-btn" data-sekme="ayar" title="Ayarlar">⚙</button>
+  </nav>
+
+  <section id="sekme-vakit" class="icerik">
+    <div id="konum" class="konum">Yükleniyor…</div>
+    <div class="kart">
+      <div id="suanki" class="suanki"></div>
+      <div class="etiket">Sonraki vakte kalan süre</div>
+      <div id="kalan" class="kalan">-:--:--</div>
+      <div id="sonraki" class="alt"></div>
+    </div>
+    <div class="tarihler">
+      <div id="hicri" class="hap"></div>
+      <div id="miladi" class="hap"></div>
+    </div>
+    <ul id="vakitler" class="vakitler"></ul>
+    <div id="gunun"></div>
+    <div id="hata" class="hata" hidden></div>
+  </section>
+
+  <section id="sekme-kible" class="icerik" hidden></section>
+  <section id="sekme-takvim" class="icerik" hidden></section>
+  <section id="sekme-zikir" class="icerik" hidden></section>
+  <section id="sekme-dua" class="icerik" hidden></section>
+  <section id="sekme-kuran" class="icerik" hidden></section>
+  <section id="sekme-ayar" class="icerik" hidden></section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -2,7 +2,6 @@ import { VAKITLER, getSettings, saveSettings, getState, temizleAyarlar } from '.
 import { el } from './ui.js';
 import { sesKaydet, sesGetir, sesSil } from './ses.js';
 import { temizMetin } from './guvenlik.js';
-import { IKONLAR, ikonBul } from './ikonlar.js';
 
 const MAKS_SES = 10 * 1024 * 1024; // 10 MB
 
@@ -63,7 +62,7 @@ export async function baslat(kap) {
     class: 'ikincil',
     text: '📍 Konumumu bul',
     onclick: () => {
-      if (!navigator.geolocation) { konumDurum.textContent = 'Bu cihaz konum özelliğini desteklemiyor.'; return; }
+      if (!navigator.geolocation) { konumDurum.textContent = 'Bu tarayıcı konum özelliğini desteklemiyor.'; return; }
       konumDurum.textContent = 'Konum alınıyor…';
       navigator.geolocation.getCurrentPosition(
         (p) => {
@@ -72,7 +71,7 @@ export async function baslat(kap) {
         },
         (hata) => {
           konumDurum.textContent = hata && hata.code === 1
-            ? 'Konum izni verilmedi. iPhone: Ayarlar ▸ Gizlilik ve Güvenlik ▸ Konum Servisleri bölümünden Safari/Vakit için izin verin.'
+            ? 'Konum izni verilmedi. Chrome ayarlarından (Gizlilik ve güvenlik ▸ Site ayarları ▸ Konum) bu uzantıya izin verin ya da şehir adını yazın.'
             : 'Konum alınamadı. Açık havada ya da internet bağlantısı varken tekrar deneyin.';
         },
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
@@ -169,34 +168,6 @@ export async function baslat(kap) {
     if (deneme) deneme.a.volume = calisma.ezan.ses;
   });
 
-  // Uygulama ikonu
-  const ikonKutu = el('div', { class: 'ikon-izgara' });
-  const ikonNot = el('div', { class: 'not' });
-  async function ikonCiz() {
-    const { ikon } = await chrome.storage.local.get('ikon');
-    const secili = ikonBul(ikon).id;
-    ikonKutu.replaceChildren();
-    for (const k of IKONLAR) {
-      const dugme = el(
-        'button',
-        {
-          type: 'button',
-          class: 'ikon-sec' + (k.id === secili ? ' aktif' : ''),
-          title: k.ad,
-          onclick: async () => {
-            document.dispatchEvent(new CustomEvent('ikon-sec', { detail: k.id }));
-            ikonNot.textContent = `“${k.ad}” seçildi. Ana ekranda değişmesi için uygulamayı ana ekrandan silip, adresi Safari/Chrome'da açarak yeniden “Ana Ekrana Ekle” yapın.`;
-            await new Promise((r) => setTimeout(r, 50));
-            ikonCiz();
-          },
-        },
-        el('img', { src: `icons/ikon-${k.id}-180.png`, alt: k.ad, width: '56', height: '56' }),
-        el('span', { text: k.ad }),
-      );
-      ikonKutu.append(dugme);
-    }
-  }
-
   // Kaydet / geri
   const mesaj = el('div', { class: 'not' });
   const kaydet = el('button', {
@@ -242,14 +213,9 @@ export async function baslat(kap) {
     dosya,
     el('div', { class: 'satir ara' }, dene, durdur, kaldir),
     el('label', { class: 'alan' }, 'Ses düzeyi', seviye),
-    el('div', { class: 'baslik', text: 'Uygulama ikonu' }),
-    ikonKutu,
-    ikonNot,
-    el('div', { class: 'not', text: 'İkon, uygulamayı ana ekrana eklerken kullanılır. Eklenmiş bir uygulamanın ikonu sonradan değişmez; yeniden eklemek gerekir. Android’de ikon yükleme anındaki hâliyle kalır.' }),
     mesaj,
     el('div', { class: 'satir ara' }, geri, kaydet),
   );
   sesBilgiGuncelle();
   konumGuncelle();
-  ikonCiz();
 }
