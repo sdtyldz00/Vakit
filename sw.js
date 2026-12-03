@@ -1,7 +1,7 @@
 // Servis çalışanı: uygulamayı çevrimdışı açar ve bildirime tıklanınca uygulamayı öne getirir.
 // Yalnızca kendi dosyalarını önbelleğe alır; API ve ses istekleri ağdan gider.
 
-const SURUM = 'vakit-v3';
+const SURUM = 'vakit-v4';
 // Uygulamanın çalışması için şart olan dosyalar: biri bile eksikse kurulum başarısız olur.
 const DOSYALAR = [
   './', 'index.html', 'app.css', 'app.js', 'platform.js', 'lib.js', 'guvenlik.js', 'hicri.js', 'ses.js', 'ui.js',

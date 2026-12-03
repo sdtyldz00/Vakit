@@ -58,6 +58,13 @@ async function sureGetir(n, edisyon) {
     .filter((x) => Number.isInteger(x.no) && Number.isInteger(x.sira) && x.no >= 1 && x.no <= 6236);
 }
 
+// Okunuş kaynağı (tr.transliteration) Arapça harfleri ayırt etmek için ẕ, ḳ, ḥ, ṣ gibi noktalı harfler ve ` işareti kullanır.
+// Okumayı bilmeyen biri için bunları sade Türkçe harflere çeviririz (â, î, û uzatma işaretleri kalır; ` → ').
+const SADE_HARF = { 'ẕ': 'z', 'Ẕ': 'Z', 'ẓ': 'z', 'Ẓ': 'Z', 'ḳ': 'k', 'Ḳ': 'K', 'ḥ': 'h', 'Ḥ': 'H', 'ḫ': 'h', 'Ḫ': 'H', 'ṣ': 's', 'Ṣ': 'S', 'ṭ': 't', 'Ṭ': 'T', 'ḍ': 'd', 'Ḍ': 'D', 'ġ': 'ğ', '`': "'", 'ʿ': "'", 'ʾ': "'" };
+function okunusSade(m) {
+  return m.replace(/[ẕẔẓẒḳḲḥḤḫḪṣṢṭṬḍḌġ`ʿʾ]/g, (c) => SADE_HARF[c] ?? c);
+}
+
 export async function baslat(kap) {
   const ayarlar = await getSettings();
   let sure = ayarlar.kuran.sure;
@@ -117,8 +124,14 @@ export async function baslat(kap) {
     liste.replaceChildren(el('div', { class: 'not', text: 'Yükleniyor…' }));
     durumEl.textContent = '';
     try {
-      const [arapca, turkce] = await Promise.all([sureGetir(sure, 'quran-uthmani'), sureGetir(sure, meal)]);
+      // Okunuş gelmezse (ağ hatası vb.) ayetler yine de okunuşsuz gösterilir.
+      const [arapca, turkce, okunus] = await Promise.all([
+        sureGetir(sure, 'quran-uthmani'),
+        sureGetir(sure, meal),
+        sureGetir(sure, 'tr.transliteration').catch(() => []),
+      ]);
       const mealHarita = new Map(turkce.map((x) => [x.sira, x.metin]));
+      const okunusHarita = new Map(okunus.map((x) => [x.sira, okunusSade(x.metin)]));
       ayetler = arapca;
       satirlar = arapca.map((a, i) =>
         el(
@@ -131,12 +144,13 @@ export async function baslat(kap) {
             el('button', { type: 'button', class: 'kucuk', text: '▶', title: 'Bu ayeti dinle', onclick: () => cal(i, false) }),
           ),
           el('div', { class: 'ar ayet-ar', text: a.metin }),
+          ...(okunusHarita.get(a.sira) ? [el('div', { class: 'ayet-okunus', text: okunusHarita.get(a.sira) })] : []),
           el('div', { class: 'ayet-meal', text: mealHarita.get(a.sira) ?? '' }),
         ),
       );
       liste.replaceChildren(...satirlar);
       const secili = mealSecim.options[mealSecim.selectedIndex];
-      kunye.textContent = `Metin ve meal: Islamic Network (alquran.cloud)${secili ? ' · Meal: ' + secili.textContent : ''} · Ses: Mishary Alafasy (cdn.islamic.network)`;
+      kunye.textContent = `Metin, okunuş ve meal: Islamic Network (alquran.cloud)${secili ? ' · Meal: ' + secili.textContent : ''} · Ses: Mishary Alafasy (cdn.islamic.network)`;
     } catch (e) {
       ayetler = [];
       satirlar = [];

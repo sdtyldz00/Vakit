@@ -161,6 +161,7 @@ button.kucuk { padding: 2px 10px; background: var(--kart); border: 1px solid var
 .ayet-ust { display: flex; align-items: center; justify-content: space-between; }
 .ayet-no { color: var(--vurgu); font-size: 12px; font-weight: 600; }
 .ayet-ar { font-size: 26px; margin: 6px 0; }
+.ayet-okunus { font-size: 15px; font-style: italic; margin: 0 0 6px; line-height: 1.5; }
 .ayet-meal { color: var(--soluk); font-size: 13px; }
 
 /* ---- Açılır pencere ---- */
