@@ -77,7 +77,7 @@ export async function baslat(kap) {
           'div',
           {},
           el('div', { class: 'mubarek-ad', text: o.ad }),
-          el('div', { class: 'not', text: `${miladiMetin(o.tarih)} · Hicri ${iki(o.hicri.day)} ${HICRI_AYLAR[o.hicri.month - 1]} ${o.hicri.year}` }),
+          el('div', { class: 'not', text: `${miladiMetin(o.tarih)}${o.gece ? ' akşamı' : ''} · Hicri ${iki(o.hicri.day)} ${HICRI_AYLAR[o.hicri.month - 1]} ${o.hicri.year}` }),
         ),
         el('span', { class: 'rozet', text: etiket }),
       ),
@@ -91,7 +91,7 @@ export async function baslat(kap) {
     liste,
     el('div', {
       class: 'not',
-      text: 'Tarihler hesapla bulunur; Diyanet’in ilan ettiği tarihten 1 gün fark edebilir (Ayarlar’dan Hicri gün ayarı yapılabilir). Kandil geceleri gösterilen günden bir önceki akşam başlar.',
+      text: 'Tarihler hesapla bulunur; Diyanet’in ilan ettiği tarihten 1 gün fark edebilir (Ayarlar’dan Hicri gün ayarı yapılabilir). Kandil ve gece tarihleri, gecenin başladığı akşamın tarihidir.',
     }),
   );
   ciz();
