@@ -77,6 +77,7 @@ export async function baslat(kap) {
       el('div', { class: 'dua-ust' }, el('div', { class: 'dua-ad', text: d.ad }), el('div', { class: 'dua-btn' }, dinle, fav, kopya)),
       el('div', { class: 'ar dua-ar', text: d.ar }),
       sesNot,
+      el('div', { class: 'etiket', text: 'Türkçe okunuş' }),
       el('div', { class: 'esma-okunus', text: d.okunus }),
       el('div', { class: 'esma-anlam', text: d.anlam }),
       d.not ? el('div', { class: 'dua-not', text: d.not }) : null,
