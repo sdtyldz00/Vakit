@@ -1,7 +1,7 @@
 // Ana ekrandaki "Günün ayeti" ve "Günün duası" kartları.
 import { getSettings } from './lib.js';
 import { guvenliJson } from './guvenlik.js';
-import { DUALAR } from './dua-verisi.js';
+import { DUALAR } from './uzanti/dua-verisi.js';
 import { el } from './ui.js';
 
 const API = 'https://api.alquran.cloud/v1';
