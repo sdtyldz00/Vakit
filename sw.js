@@ -1,11 +1,11 @@
 // Servis çalışanı: uygulamayı çevrimdışı açar ve bildirime tıklanınca uygulamayı öne getirir.
 // Yalnızca kendi dosyalarını önbelleğe alır; API ve ses istekleri ağdan gider.
 
-const SURUM = 'vakit-v5';
+const SURUM = 'vakit-v6';
 // Uygulamanın çalışması için şart olan dosyalar: biri bile eksikse kurulum başarısız olur.
 const DOSYALAR = [
   './', 'index.html', 'app.css', 'app.js', 'platform.js', 'lib.js', 'guvenlik.js', 'hicri.js', 'ses.js', 'ui.js',
-  'takvim.js', 'esma.js', 'esma-verisi.js', 'zikir.js', 'zikir-verisi.js', 'zikirEsma.js', 'kuran.js', 'dua.js',
+  'takvim.js', 'esma.js', 'esma-verisi.js', 'zikir.js', 'zikir-verisi.js', 'zikirEsma.js', 'kuran.js', 'dua.js', 'duaSes.js',
   'dua-verisi.js', 'ayarlar.js', 'kible.js', 'gunun.js', 'ikonlar.js', 'kuranSekme.js', 'ogren.js', 'ogren-verisi.js', 'manifest.webmanifest',
 ];
 

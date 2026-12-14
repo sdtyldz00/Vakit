@@ -1,5 +1,6 @@
 import { DUALAR, KATEGORILER } from './dua-verisi.js';
 import { el } from './ui.js';
+import { duaSesiniCal } from './duaSes.js';
 
 const FAVORILER = 'fav';
 
@@ -56,11 +57,26 @@ export async function baslat(kap) {
     const kopya = el('button', { type: 'button', class: 'kucuk', text: 'Kopyala' });
     kopya.addEventListener('click', () => kopyala(d, kopya));
 
+    // Sesli okunuş: ayet olan dualarda kıraat kaydı, hadis dualarında cihazın Arapça sesi (bkz. duaSes.js).
+    const sesNot = el('div', { class: 'dua-ses-not' });
+    const dinle = el('button', { type: 'button', class: 'kucuk', text: '▶ Dinle', title: 'Arapça okunuşunu dinle' });
+    let oturum = null;
+    dinle.addEventListener('click', () => {
+      if (oturum) { oturum.dur(); return; }
+      dinle.textContent = '■ Durdur';
+      sesNot.textContent = '';
+      oturum = duaSesiniCal(d, {
+        not: (m) => { sesNot.textContent = m; },
+        bitti: () => { oturum = null; dinle.textContent = '▶ Dinle'; },
+      });
+    });
+
     return el(
       'div',
       { class: 'dua' },
-      el('div', { class: 'dua-ust' }, el('div', { class: 'dua-ad', text: d.ad }), el('div', { class: 'dua-btn' }, fav, kopya)),
+      el('div', { class: 'dua-ust' }, el('div', { class: 'dua-ad', text: d.ad }), el('div', { class: 'dua-btn' }, dinle, fav, kopya)),
       el('div', { class: 'ar dua-ar', text: d.ar }),
+      sesNot,
       el('div', { class: 'esma-okunus', text: d.okunus }),
       el('div', { class: 'esma-anlam', text: d.anlam }),
       d.not ? el('div', { class: 'dua-not', text: d.not }) : null,
