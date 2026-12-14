@@ -1,4 +1,4 @@
-import { DUALAR, KATEGORILER } from './dua-verisi.js';
+import { DUALAR, KATEGORILER } from './uzanti/dua-verisi.js';
 import { el } from './ui.js';
 import { duaSesiniCal } from './duaSes.js';
 
